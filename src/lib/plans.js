@@ -88,4 +88,7 @@ export const EVENT_LABELS = {
   subscription_canceled: 'Assinatura cancelada',
   mp_amount_mismatch: 'Valor divergente (MP)',
   mp_linked_manual: 'Cobrança MP vinculada',
+  payment_reverted: 'Pagamento desfeito',
+  renewal_reverted: 'Renovação desfeita',
+  reward_reverted: 'Indicação removida',
 };

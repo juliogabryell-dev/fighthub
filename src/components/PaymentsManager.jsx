@@ -266,7 +266,7 @@ export default function PaymentsManager({ onPendingCount }) {
 
       {view === 'rewards' && <RewardsList rewards={rewards} loading={loading} busy={busy} run={run} />}
 
-      {detail && <AccountDetail account={detail} onClose={() => setDetail(null)} />}
+      {detail && <AccountDetail account={accounts.find((a) => a.id === detail.id) || detail} onClose={() => setDetail(null)} onChanged={load} />}
     </div>
   );
 }
@@ -402,14 +402,42 @@ function MpLog({ log, loading, busy, onSyncAll }) {
   );
 }
 
-function AccountDetail({ account, onClose }) {
+function AccountDetail({ account, onClose, onChanged }) {
   const [data, setData] = useState(null);
+  const [reverting, setReverting] = useState(null);
 
-  useEffect(() => {
+  const loadHistory = useCallback(() => {
     fetch(`/api/fulladmin/memberships?view=history&profile_id=${account.id}`, { cache: 'no-store' })
       .then((r) => r.json())
       .then(setData);
   }, [account.id]);
+
+  useEffect(() => { loadHistory(); }, [loadHistory]);
+
+  // Only the most recent paid payment can be undone (keeps the validity consistent)
+  const latestPaidId = data?.payments
+    ?.filter((p) => p.status === 'paid')
+    .sort((a, b) => new Date(b.paid_at || b.created_at) - new Date(a.paid_at || a.created_at))[0]?.id;
+
+  async function revert(p) {
+    const what = p.kind === 'registration'
+      ? 'o plano volta para "Aguardando pagamento" (com a carência original) e a indicação gerada por ele é removida'
+      : 'a validade do plano volta 1 ano';
+    const mp = p.mp_payment_id
+      ? `\n\nEste pagamento veio do Mercado Pago (#${p.mp_payment_id}). Desfazer aqui NÃO estorna o cartão: se for o caso, faça o estorno no painel do Mercado Pago.`
+      : '';
+    if (!confirm(`Desfazer a confirmação de ${formatBRL(p.amount)} (${p.kind === 'registration' ? 'cadastro' : 'renovação'}) de ${account.full_name}?\n\nCom isso ${what}.${mp}`)) return;
+    setReverting(p.id);
+    try {
+      await post({ action: 'revert_payment', payment_id: p.id });
+      loadHistory();
+      onChanged?.();
+    } catch (e) {
+      alert(e.message);
+    } finally {
+      setReverting(null);
+    }
+  }
 
   const m = account.membership;
   const st = membershipStatus(m);
@@ -483,7 +511,20 @@ function AccountDetail({ account, onClose }) {
                     </span>
                     <span className="text-white/80">{formatBRL(p.amount)}</span>
                     <span className={p.status === 'paid' ? 'text-green-400' : 'text-[#D4AF37]'}>{p.status === 'paid' ? 'Pago' : p.status === 'pending' ? 'Pendente' : 'Cancelado'}</span>
-                    <span className="text-white/30 text-xs w-40 text-right">{formatDateTime(p.paid_at || p.created_at)}</span>
+                    <span className="text-white/30 text-xs w-40 text-right">
+                      {formatDateTime(p.paid_at || p.created_at)}
+                      {p.reverted_at && <span className="block text-[10px] text-red-400/70">desfeito {formatDateTime(p.reverted_at)}{p.reverted_by && ` por ${p.reverted_by}`}</span>}
+                    </span>
+                    {p.id === latestPaidId && (
+                      <button
+                        onClick={() => revert(p)}
+                        disabled={reverting === p.id}
+                        className="px-2 py-1 rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 font-barlow-condensed text-[10px] uppercase tracking-wider disabled:opacity-50"
+                        title="Desfazer confirmação feita por engano"
+                      >
+                        {reverting === p.id ? '...' : 'Desfazer'}
+                      </button>
+                    )}
                   </div>
                 ))}
                 {data.payments.length === 0 && <p className="px-3 py-2 font-barlow text-sm text-white/40">Nenhum pagamento (entidade no 1º ano bônus).</p>}

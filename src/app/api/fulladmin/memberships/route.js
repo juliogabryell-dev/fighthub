@@ -122,6 +122,15 @@ export async function POST(request) {
     result = await supabase.rpc('admin_confirm_payment', { p_payment_id: body.payment_id, p_actor: actor });
   } else if (body.action === 'confirm_renewal' && body.profile_id) {
     result = await supabase.rpc('admin_confirm_renewal', { p_profile_id: body.profile_id, p_actor: actor });
+  } else if (body.action === 'revert_payment' && body.payment_id) {
+    const { data: pay } = await supabase.from('payments').select('profile_id').eq('id', body.payment_id).maybeSingle();
+    result = await supabase.rpc('admin_revert_payment', { p_payment_id: body.payment_id, p_actor: actor });
+    if (!result.error && pay) {
+      // Subscription amounts follow the restored prices (this account and its referrer)
+      await syncSubscriptionAmount(supabase, pay.profile_id);
+      const { data: p } = await supabase.from('profiles').select('referred_by').eq('id', pay.profile_id).maybeSingle();
+      if (p?.referred_by) await syncSubscriptionAmount(supabase, p.referred_by);
+    }
   } else if (body.action === 'mp_sync' && body.profile_id) {
     const r = await syncAccount(supabase, body.profile_id, actor);
     if (!r.ok) return NextResponse.json({ error: `Mercado Pago: ${r.error}` }, { status: 502 });
