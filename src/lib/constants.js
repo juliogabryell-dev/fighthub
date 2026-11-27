@@ -92,9 +92,9 @@ export const MARTIAL_ARTS_DATA = [
     name: "Kickboxing",
     origin: "Jap\u00e3o/EUA",
     icon: "\u{1F94A}",
-    ranking: "Faixas: Branca → Amarela → Laranja → Verde → Azul → Marrom → Preta (graus/Dan) → Coral (mestres de alta graduação)",
+    ranking: "Faixas: Branca → Amarela → Laranja → Verde → Azul → Marrom → Preta (graus/Dan)",
     history:
-      "O Kickboxing surgiu na década de 1960 no Japão, quando o promotor Osamu Noguchi uniu técnicas do Karatê japonês e do Muay Thai e deu nome ao novo esporte. Na década de 1970 ganhou força nos Estados Unidos com o Full Contact, versão de contato pleno do Karatê com socos de boxe, e se espalhou pelo mundo com entidades como a WAKO e eventos profissionais como o K-1 e o GLORY. No Brasil chegou entre os anos 1970 e 1980 e se organizou em federações e confederações que adotaram a graduação por faixas, como nas artes marciais tradicionais: da branca à preta e, para os mestres de maior tempo e contribuição, a faixa coral.",
+      "O Kickboxing surgiu na década de 1960 no Japão, quando o promotor Osamu Noguchi uniu técnicas do Karatê japonês e do Muay Thai e deu nome ao novo esporte. Na década de 1970 ganhou força nos Estados Unidos com o Full Contact, versão de contato pleno do Karatê com socos de boxe, e se espalhou pelo mundo com entidades como a WAKO e eventos profissionais como o K-1 e o GLORY. No Brasil chegou entre os anos 1970 e 1980 e se organizou em federações e confederações que adotaram a graduação por faixas, como nas artes marciais tradicionais, da faixa branca à faixa preta, que é dividida em graus (Dan).",
     popularRegion: "Holanda, Jap\u00e3o, Estados Unidos, Marrocos",
   },
   {
