@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Icon from './Icon';
 
 export default function MartialArtCard({ art, index }) {
-  const { id, name, origin, icon } = art;
+  const { id, name, origin, icon, image } = art;
   const number = String(index + 1).padStart(2, '0');
 
   return (
@@ -14,7 +14,18 @@ export default function MartialArtCard({ art, index }) {
         </span>
 
         {/* Icon */}
-        <div className="text-4xl mb-3">{icon || '🥋'}</div>
+        {image ? (
+          <img
+            src={image}
+            alt={name}
+            width={96}
+            height={96}
+            loading="lazy"
+            className="w-24 h-24 mb-3 drop-shadow-lg transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <div className="text-4xl mb-3">{icon || '🥋'}</div>
+        )}
 
         {/* Name */}
         <h3 className="font-bebas text-2xl text-theme-text tracking-wide mb-1 group-hover:text-brand-red transition-colors">

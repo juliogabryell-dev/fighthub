@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import { MARTIAL_ARTS_DATA } from '@/lib/constants';
+import { MARTIAL_ARTS_DATA, TOP_MARTIAL_ARTS } from '@/lib/constants';
 
 export async function generateStaticParams() {
   return MARTIAL_ARTS_DATA.map((art) => ({
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
 
 export default async function MartialArtDetail({ params }) {
   const { id } = await params;
-  const art = MARTIAL_ARTS_DATA.find((a) => a.id === parseInt(id));
+  const art = TOP_MARTIAL_ARTS.find((a) => a.id === parseInt(id)) || MARTIAL_ARTS_DATA.find((a) => a.id === parseInt(id));
 
   if (!art) {
     notFound();
@@ -39,7 +39,11 @@ export default async function MartialArtDetail({ params }) {
       <div className="bg-gradient-to-br from-dark-card to-dark-card2 rounded-2xl border border-theme-border/[0.06] overflow-hidden">
         {/* Header Area */}
         <div className="relative h-48 bg-gradient-to-br from-brand-red/30 to-brand-gold/15 flex items-center justify-center">
-          <span className="text-[72px]">{art.icon}</span>
+          {art.image ? (
+            <img src={art.image} alt={art.name} width={144} height={144} className="w-36 h-36 drop-shadow-2xl" />
+          ) : (
+            <span className="text-[72px]">{art.icon}</span>
+          )}
         </div>
 
         {/* Content Area */}

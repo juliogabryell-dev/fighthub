@@ -149,13 +149,13 @@ export const MARTIAL_ARTS_DATA = [
   },
   {
     id: 15,
-    name: "Boxe Chin\u00eas (Sanda/Sanshou)",
+    name: "Boxe Chin\u00eas",
     origin: "China",
     icon: "\u{1F432}",
-    ranking: "Rankings por competi\u00e7\u00f5es e categorias de peso",
+    ranking: "Gradua\u00e7\u00f5es variam por escola; no sistema oficial chin\u00eas, n\u00edveis Duan Wei (1\u00ba a 9\u00ba Duan)",
     history:
-      "O Sanda, tamb\u00e9m conhecido como Sanshou, \u00e9 a modalidade de combate do Wushu chin\u00eas, desenvolvida pelo ex\u00e9rcito chin\u00eas como sistema de luta eficaz. Combina socos, chutes, joelhadas e proje\u00e7\u00f5es espetaculares, sendo disputado em uma plataforma elevada (lei tai) onde derrubar o oponente da plataforma \u00e9 uma forma de pontuar. \u00c9 um esporte de combate completo que vem ganhando reconhecimento internacional.",
-    popularRegion: "China, Vietn\u00e3, Ir\u00e3",
+      "Boxe Chin\u00eas \u00e9 o nome dado no Brasil \u00e0s artes de combate de m\u00e3os livres da China (quan fa), que re\u00fanem socos, chutes, esquivas e base firme herdadas dos estilos tradicionais de Kung Fu. Une o trabalho t\u00e9cnico das formas com o treino de luta com luvas, priorizando a aplica\u00e7\u00e3o real dos golpes. \u00c9 a base de onde surgiu o Sanda moderno e segue muito praticado em academias de artes marciais chinesas.",
+    popularRegion: "China, Brasil, Estados Unidos",
   },
   {
     id: 16,
@@ -207,7 +207,36 @@ export const MARTIAL_ARTS_DATA = [
       "O Lethwei, conhecido como \"Boxe Birman\u00eas\", \u00e9 uma das modalidades mais brutais do mundo, sendo a \u00fanica que permite cabe\u00e7adas como t\u00e9cnica legal de ataque. Tradicionalmente lutado sem luvas, apenas com bandagens nas m\u00e3os, e a \u00fanica forma de vit\u00f3ria \u00e9 por nocaute. Com ra\u00edzes milenares em Myanmar, o Lethwei vem ganhando aten\u00e7\u00e3o internacional por sua intensidade e o crescente interesse global em modalidades tradicionais.",
     popularRegion: "Myanmar, Tail\u00e2ndia, Jap\u00e3o",
   },
+  {
+    id: 21,
+    name: "Sanda",
+    origin: "China",
+    icon: "\u{1F94A}",
+    ranking: "Rankings por competi\u00e7\u00f5es e categorias de peso",
+    history:
+      "O Sanda, tamb\u00e9m conhecido como Sanshou, \u00e9 a modalidade de combate do Wushu chin\u00eas, desenvolvida pelo ex\u00e9rcito chin\u00eas como sistema de luta eficaz. Combina socos, chutes, joelhadas e proje\u00e7\u00f5es espetaculares, sendo disputado em uma plataforma elevada (lei tai) onde derrubar o oponente da plataforma \u00e9 uma forma de pontuar. \u00c9 um esporte de combate completo que vem ganhando reconhecimento internacional.",
+    popularRegion: "China, Vietn\u00e3, Ir\u00e3",
+  },
 ];
+
+// Modalidades em destaque (p\u00e1gina Modalidades), na ordem exibida, com o emblema de cada uma
+const TOP_MARTIAL_ART_IMAGES = [
+  [1, 'jiujitsu'],
+  [9, 'kickboxing'],
+  [10, 'capoeira'],
+  [6, 'taekwondo'],
+  [7, 'wrestling'],
+  [8, 'kungfu'],
+  [11, 'kravmaga'],
+  [15, 'boxechines'],
+  [21, 'sanda'],
+  [20, 'lethwei'],
+];
+
+export const TOP_MARTIAL_ARTS = TOP_MARTIAL_ART_IMAGES.map(([id, file]) => ({
+  ...MARTIAL_ARTS_DATA.find((a) => a.id === id),
+  image: `/modalidades/${file}.png`,
+}));
 
 // -----------------------------------------------------------------------------
 // SAMPLE_NEWS - Not\u00edcias de exemplo sobre modalidades
