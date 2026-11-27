@@ -92,9 +92,9 @@ export const MARTIAL_ARTS_DATA = [
     name: "Kickboxing",
     origin: "Jap\u00e3o/EUA",
     icon: "\u{1F94A}",
-    ranking: "Rankings por organiza\u00e7\u00f5es (GLORY, K-1, ONE Championship)",
+    ranking: "Faixas: Branca → Amarela → Laranja → Verde → Azul → Marrom → Preta (graus/Dan) → Coral (mestres de alta graduação)",
     history:
-      "O Kickboxing surgiu entre as d\u00e9cadas de 1960 e 1970 como uma fus\u00e3o entre o Karat\u00ea japon\u00eas e o Boxe ocidental, criando um esporte de trocação din\u00e2mico e empolgante. Ganhou enorme popularidade mundial atrav\u00e9s de organiza\u00e7\u00f5es como o K-1 no Jap\u00e3o e o GLORY na Holanda. A escola holandesa de Kickboxing \u00e9 amplamente reconhecida como a mais dominante, produzindo lendas como Ernesto Hoost, Semmy Schilt e Rico Verhoeven.",
+      "O Kickboxing surgiu na década de 1960 no Japão, quando o promotor Osamu Noguchi uniu técnicas do Karatê japonês e do Muay Thai e deu nome ao novo esporte. Na década de 1970 ganhou força nos Estados Unidos com o Full Contact, versão de contato pleno do Karatê com socos de boxe, e se espalhou pelo mundo com entidades como a WAKO e eventos profissionais como o K-1 e o GLORY. No Brasil chegou entre os anos 1970 e 1980 e se organizou em federações e confederações que adotaram a graduação por faixas, como nas artes marciais tradicionais: da branca à preta e, para os mestres de maior tempo e contribuição, a faixa coral.",
     popularRegion: "Holanda, Jap\u00e3o, Estados Unidos, Marrocos",
   },
   {
