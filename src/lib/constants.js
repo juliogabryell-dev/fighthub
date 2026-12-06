@@ -4,7 +4,7 @@
 // =============================================================================
 
 // -----------------------------------------------------------------------------
-// MARTIAL_ARTS_DATA - 20 Modalidades com dados completos
+// MARTIAL_ARTS_DATA - 25 Modalidades com dados completos
 // -----------------------------------------------------------------------------
 export const MARTIAL_ARTS_DATA = [
   {
@@ -217,6 +217,46 @@ export const MARTIAL_ARTS_DATA = [
       "O Sanda, tamb\u00e9m conhecido como Sanshou, \u00e9 a modalidade de combate do Wushu chin\u00eas, desenvolvida pelo ex\u00e9rcito chin\u00eas como sistema de luta eficaz. Combina socos, chutes, joelhadas e proje\u00e7\u00f5es espetaculares, sendo disputado em uma plataforma elevada (lei tai) onde derrubar o oponente da plataforma \u00e9 uma forma de pontuar. \u00c9 um esporte de combate completo que vem ganhando reconhecimento internacional.",
     popularRegion: "China, Vietn\u00e3, Ir\u00e3",
   },
+  {
+    id: 22,
+    name: "Sum\u00f4",
+    origin: "Jap\u00e3o",
+    icon: "\u{1F1EF}\u{1F1F5}",
+    ranking: "Banzuke: Jonokuchi \u2192 Jonidan \u2192 Sandanme \u2192 Makushita \u2192 Juryo \u2192 Makuuchi (Maegashira \u2192 Komusubi \u2192 Sekiwake \u2192 Ozeki \u2192 Yokozuna)",
+    history:
+      "Com mais de 1.500 anos de hist\u00f3ria, o Sum\u00f4 nasceu como ritual xinto\u00edsta de colheita e se tornou o esporte nacional do Jap\u00e3o. A luta acontece dentro do dohyo, um c\u00edrculo de argila: vence quem tirar o oponente do c\u00edrculo ou fizer qualquer parte do corpo dele, al\u00e9m da sola dos p\u00e9s, tocar o ch\u00e3o. Os combates duram poucos segundos, mas s\u00e3o cercados de cerim\u00f4nias como o arremesso de sal para purificar o ringue, e o posto de Yokozuna \u00e9 uma das maiores honrarias do esporte japon\u00eas.",
+    popularRegion: "Jap\u00e3o, Mong\u00f3lia, Brasil",
+  },
+  {
+    id: 23,
+    name: "Savate",
+    origin: "Fran\u00e7a",
+    icon: "\u{1F45F}",
+    ranking: "Luvas: Azul \u2192 Verde \u2192 Vermelha \u2192 Branca \u2192 Amarela \u2192 Prata (t\u00e9cnicos e competidores)",
+    history:
+      "Tamb\u00e9m chamada de Boxe Franc\u00eas, a Savate surgiu nas ruas e portos da Fran\u00e7a no s\u00e9culo XIX, unindo chutes de rua ao boxe ingl\u00eas. \u00c9 a \u00fanica modalidade de troca\u00e7\u00e3o em que o lutador usa sapatos, e por isso os chutes s\u00e3o aplicados com a ponta, a sola ou a lateral do p\u00e9, com grande precis\u00e3o. Elegante e t\u00e9cnica, a gradua\u00e7\u00e3o \u00e9 feita pela cor das luvas, e o esporte \u00e9 regido internacionalmente pela FISav.",
+    popularRegion: "Fran\u00e7a, B\u00e9lgica, It\u00e1lia, R\u00fassia",
+  },
+  {
+    id: 24,
+    name: "Kend\u00f4",
+    origin: "Jap\u00e3o",
+    icon: "\u{1F5E1}\ufe0f",
+    ranking: "Kyu (6\u00ba ao 1\u00ba) \u2192 Dan (1\u00ba ao 8\u00ba), com t\u00edtulos Renshi, Kyoshi e Hanshi",
+    history:
+      "O Kend\u00f4, \"caminho da espada\", \u00e9 herdeiro da esgrima dos samurais e foi estruturado como esporte no s\u00e9culo XVIII, com a cria\u00e7\u00e3o da armadura de prote\u00e7\u00e3o (bogu) e da espada de bambu (shinai). Os pontos s\u00f3 valem quando o golpe acerta a cabe\u00e7a, o punho, o tronco ou a garganta com esp\u00edrito, postura e grito (kiai) corretos. Mais do que vencer, o objetivo \u00e9 forjar o car\u00e1ter, e a pr\u00e1tica segue os valores do bushido de respeito e disciplina.",
+    popularRegion: "Jap\u00e3o, Coreia do Sul, Brasil, Estados Unidos",
+  },
+  {
+    id: 25,
+    name: "Pencak Silat",
+    origin: "Indon\u00e9sia",
+    icon: "\u{1F1EE}\u{1F1E9}",
+    ranking: "Faixas variam por perguruan (escola); na competi\u00e7\u00e3o, categorias de peso e de apresenta\u00e7\u00e3o",
+    history:
+      "O Pencak Silat \u00e9 a arte marcial tradicional do arquip\u00e9lago malaio, com centenas de escolas na Indon\u00e9sia, Mal\u00e1sia, Brunei e Singapura, e foi reconhecido pela UNESCO como Patrim\u00f4nio Cultural Imaterial da Humanidade em 2019. Combina golpes, chutes, varridas, proje\u00e7\u00f5es e armas tradicionais como o kris, com movimentos fluidos que lembram uma dan\u00e7a. Faz parte dos Jogos Asi\u00e1ticos e tem competi\u00e7\u00f5es de luta (tanding) e de formas (seni).",
+    popularRegion: "Indon\u00e9sia, Mal\u00e1sia, Holanda, Fran\u00e7a",
+  },
 ];
 
 // Modalidades em destaque (p\u00e1gina Modalidades), na ordem exibida, com o emblema de cada uma
@@ -231,6 +271,15 @@ const TOP_MARTIAL_ART_IMAGES = [
   [15, 'boxechines'],
   [21, 'sanda'],
   [20, 'lethwei'],
+  [2, 'muaythai'],
+  [12, 'mma'],
+  [14, 'aikido'],
+  [16, 'hapkido'],
+  [17, 'grecoromana'],
+  [22, 'sumo'],
+  [24, 'kendo'],
+  [23, 'savate'],
+  [25, 'pencaksilat'],
 ];
 
 export const TOP_MARTIAL_ARTS = TOP_MARTIAL_ART_IMAGES.map(([id, file]) => ({
