@@ -260,28 +260,28 @@ export const MARTIAL_ARTS_DATA = [
   },
 ];
 
-// Modalidades em destaque (p\u00e1gina Modalidades), na ordem exibida, com o emblema de cada uma
+// Ordem: mais praticadas no mundo primeiro (estimativa por número de praticantes e alcance internacional)
 const TOP_MARTIAL_ART_IMAGES = [
+  [6, 'taekwondo'],
+  [5, 'karate'],
+  [8, 'kungfu'],
+  [7, 'wrestling'],
+  [2, 'muaythai'],
   [1, 'jiujitsu'],
   [9, 'kickboxing'],
+  [12, 'mma'],
+  [25, 'pencaksilat'],
   [10, 'capoeira'],
-  [6, 'taekwondo'],
-  [7, 'wrestling'],
-  [8, 'kungfu'],
   [11, 'kravmaga'],
+  [24, 'kendo'],
+  [14, 'aikido'],
+  [17, 'grecoromana'],
   [15, 'boxechines'],
   [21, 'sanda'],
-  [20, 'lethwei'],
-  [2, 'muaythai'],
-  [12, 'mma'],
-  [5, 'karate'],
-  [14, 'aikido'],
   [16, 'hapkido'],
-  [17, 'grecoromana'],
   [22, 'sumo'],
-  [24, 'kendo'],
   [23, 'savate'],
-  [25, 'pencaksilat'],
+  [20, 'lethwei'],
 ];
 
 export const TOP_MARTIAL_ARTS = TOP_MARTIAL_ART_IMAGES.map(([id, file]) => ({
