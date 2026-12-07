@@ -284,9 +284,12 @@ const TOP_MARTIAL_ART_IMAGES = [
   [20, 'lethwei'],
 ];
 
+// Suba este número ao trocar algum emblema: o servidor manda o navegador guardar imagens por 7 dias
+const EMBLEM_VERSION = 2;
+
 export const TOP_MARTIAL_ARTS = TOP_MARTIAL_ART_IMAGES.map(([id, file]) => ({
   ...MARTIAL_ARTS_DATA.find((a) => a.id === id),
-  image: `/modalidades/${file}.png`,
+  image: `/modalidades/${file}.png?v=${EMBLEM_VERSION}`,
 }));
 
 // -----------------------------------------------------------------------------
