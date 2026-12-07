@@ -273,6 +273,7 @@ const TOP_MARTIAL_ART_IMAGES = [
   [20, 'lethwei'],
   [2, 'muaythai'],
   [12, 'mma'],
+  [5, 'karate'],
   [14, 'aikido'],
   [16, 'hapkido'],
   [17, 'grecoromana'],

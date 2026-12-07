@@ -14,7 +14,7 @@ export default function ArtesMarciais() {
           MODALIDADES
         </h1>
         <p className="font-barlow text-theme-text/50 mt-3 text-lg">
-          As principais modalidades
+          Top 20 modalidades
         </p>
       </div>
 
