@@ -41,7 +41,7 @@ export default async function HomePage() {
   return (
     <main>
       {/* ====== HERO SECTION ====== */}
-      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden pt-28 pb-20 sm:pt-32 sm:pb-24">
+      <section className="relative min-h-[80vh] flex items-start lg:items-center justify-center overflow-hidden pt-6 pb-20 sm:pt-10 sm:pb-24 lg:pt-16">
         {/* Radial gradient overlays */}
         <div
           className="pointer-events-none absolute inset-0"
