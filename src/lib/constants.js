@@ -120,6 +120,7 @@ export const MARTIAL_ARTS_DATA = [
   {
     id: 12,
     name: "MMA (Modalidades Mistas)",
+    shortName: "MMA",
     origin: "Global",
     icon: "\u{1F3DF}\uFE0F",
     ranking: "Rankings por organiza\u00e7\u00f5es (UFC, Bellator, ONE Championship)",
