@@ -40,12 +40,12 @@ export default function Footer() {
           <p className="text-[11px] text-theme-text/40 font-barlow-condensed tracking-wider">
             Desenvolvido por{' '}
             <a
-              href="https://neobyte.site"
+              href="https://ictechsolutions.com.br/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-brand-gold hover:text-brand-gold/80 transition-colors"
             >
-              NeoByte
+              IC Tech
             </a>
           </p>
         </div>
