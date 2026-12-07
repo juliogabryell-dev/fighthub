@@ -262,6 +262,7 @@ export const MARTIAL_ARTS_DATA = [
 
 // Ordem: mais praticadas no mundo primeiro (estimativa por número de praticantes e alcance internacional)
 const TOP_MARTIAL_ART_IMAGES = [
+  [3, 'boxe'],
   [6, 'taekwondo'],
   [5, 'karate'],
   [8, 'kungfu'],
@@ -276,7 +277,6 @@ const TOP_MARTIAL_ART_IMAGES = [
   [24, 'kendo'],
   [14, 'aikido'],
   [17, 'grecoromana'],
-  [15, 'boxechines'],
   [21, 'sanda'],
   [16, 'hapkido'],
   [22, 'sumo'],
@@ -285,7 +285,7 @@ const TOP_MARTIAL_ART_IMAGES = [
 ];
 
 // Suba este número ao trocar algum emblema: o servidor manda o navegador guardar imagens por 7 dias
-const EMBLEM_VERSION = 2;
+const EMBLEM_VERSION = 3;
 
 export const TOP_MARTIAL_ARTS = TOP_MARTIAL_ART_IMAGES.map(([id, file]) => ({
   ...MARTIAL_ARTS_DATA.find((a) => a.id === id),
