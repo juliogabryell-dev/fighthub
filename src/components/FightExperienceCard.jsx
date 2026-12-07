@@ -23,6 +23,21 @@ export const VALIDATION_SEALS = {
   rejected: { label: 'Não validado', icon: 'x', className: 'bg-red-500/10 border-red-500/30 text-red-400' },
 };
 
+// Selo dourado exibido nas lutas verificadas pelos administradores
+export function VerifiedFightSeal({ className = 'w-14' }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/selo-luta-verificada.png?v=1"
+      alt="Luta verificada pela FightLog"
+      title="Luta verificada pela FightLog"
+      width={268}
+      height={360}
+      className={`h-auto shrink-0 drop-shadow-md ${className}`}
+    />
+  );
+}
+
 export function ValidationSeal({ status }) {
   const seal = VALIDATION_SEALS[status] || VALIDATION_SEALS.pending;
   return (
@@ -85,7 +100,7 @@ export default function FightExperienceCard({ fight, actions = null, pending = f
                 <span className="px-2 py-0.5 rounded-full text-[9px] font-barlow-condensed uppercase tracking-wider bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#D4AF37]">
                   Aguardando Aprovação
                 </span>
-              ) : (
+              ) : fight.validation_status === 'validated' ? null : (
                 <ValidationSeal status={fight.validation_status} />
               )}
             </div>
@@ -110,6 +125,7 @@ export default function FightExperienceCard({ fight, actions = null, pending = f
               </a>
             )}
           </div>
+          {!pending && fight.validation_status === 'validated' && <VerifiedFightSeal />}
           {actions}
         </div>
       </div>
