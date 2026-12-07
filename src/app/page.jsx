@@ -57,6 +57,17 @@ export default async function HomePage() {
         {/* Content */}
         <div className="relative z-10 text-center px-6">
           <FadeInOnScroll>
+            {/* Selo: arquivo com 480px de largura, nítido em telas 3x */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/selo-luta-verificada-hero.webp?v=1"
+              alt="Selo Luta Verificada FightLog"
+              width={480}
+              height={645}
+              fetchpriority="high"
+              className="mx-auto mb-5 h-auto w-28 sm:w-32 drop-shadow-[0_8px_24px_rgba(212,175,55,0.25)]"
+            />
+
             {/* Subtitle */}
             <p className="font-barlow-condensed text-sm text-brand-gold tracking-[6px] uppercase font-semibold mb-6">
               O Portal da Luta
